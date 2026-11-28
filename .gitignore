@@ -1,0 +1,69 @@
+# ===========================================
+# KiCad project .gitignore (KiCad 6/7/8/9)
+# ===========================================
+
+# --- Backups and temporary files ---
+*.bak
+*.bck
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-backups/
+*.sch-bak
+*~
+_autosave-*
+*.tmp
+*-save.pro
+*-save.kicad_pcb
+fp-info-cache
+*.lck
+
+# --- Local, per-user settings ---
+*.kicad_prl
+
+# --- Netlists and other generated files ---
+*.net
+*.dsn
+*.ses
+*.cmp
+
+# --- Legacy KiCad (5.x) cache files ---
+*-cache.lib
+*-rescue.lib
+*-rescue.dcm
+
+# --- Exported manufacturing files ---
+# Publish the fabrication package (Gerbers, drill, pick&place) as a Release
+# instead of committing it. Remove these lines if you do want them in the repo.
+*.gbr
+*.gbrjob
+*.drl
+*.gtl
+*.gbl
+*.gto
+*.gbo
+*.gts
+*.gbs
+*.gtp
+*.gbp
+*.gm1
+*.gko
+*.pos
+gerber/
+gerbers/
+production/
+fab/
+
+# --- DRC / ERC reports ---
+*.rpt
+
+# --- Python / plugins (e.g. KiBot, InteractiveHtmlBom) ---
+__pycache__/
+*.pyc
+.venv/
+
+# --- OS and editor files ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
