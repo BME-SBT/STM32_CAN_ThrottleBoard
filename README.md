@@ -1,6 +1,6 @@
-# STM32 CAN Throttle Board
+# STM32 CAN Throttle Board & Switch Board
 
-> STM32-based CAN throttle board of the BME Solar Boat Team (KiCad hardware project).
+> STM32-based CAN throttle and switch boards of the BME Solar Boat Team (KiCad hardware project).
 
 ## About the project
 
@@ -33,7 +33,7 @@ STM32_CAN_ThrottleBoard/
 | Name | GitHub |
 |------|--------|
 | _Name_ | _@username_ |
-| _Name_ | _@username_ |
+| Elsiyar Islyamova | [@elsiyar](https://github.com/elsiyar) |
 
 ## Supervisor
 
