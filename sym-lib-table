@@ -1,0 +1,1 @@
+(sym_lib_table (version 7) (lib (name "marine_iso")(type "KiCad")(uri "${KIPRJMOD}/libs/marine_iso.kicad_sym")(options "")(descr "Solar Boat Galvanic Isolation & Telemetry Symbols")))

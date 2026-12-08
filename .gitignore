@@ -1,6 +1,15 @@
 # ===========================================
-# KiCad project .gitignore (KiCad 6/7/8/9)
+# KiCad project .gitignore (KiCad 6/7/8/9/10)
 # ===========================================
+
+# --- KiCad 10 local history ---
+.history/
+
+# --- Local unused 3D models & draft exports ---
+libs/marine_iso.3dshapes/
+iso1042_can.kicad_sch
+sbt_throttle_can_board.pdf
+sbt_throttle_can_board.csv
 
 # --- Backups and temporary files ---
 *.bak

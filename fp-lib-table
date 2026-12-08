@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "marine_iso")(type "KiCad")(uri "${KIPRJMOD}/libs/marine_iso.pretty")(options "")(descr "Solar Boat Galvanic Isolation & Telemetry Footprints")))
