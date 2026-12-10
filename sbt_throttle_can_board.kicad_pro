@@ -788,7 +788,7 @@
         "uuid": "4414dc19-3c27-4cb6-85a1-36e7ddb7637a"
       }
     ],
-    "used_designators": "J2,F3-5",
+    "used_designators": "U1-6,D1-9,#PWR1-49,C1-28,#FLG1-7,R1-15,J1-2,J_CAN1-2,FB1,Y1,F1-2,TP1-5,SW1,J_Throttle1,J_CAN_PWR1,JP1",
     "variants": []
   },
   "sheets": [
