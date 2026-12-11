@@ -600,6 +600,10 @@
       {
         "netclass": "PWR",
         "pattern": "GND1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "*U2-DNC*"
       }
     ]
   },
