@@ -6,7 +6,8 @@
 .history/
 
 # --- Local unused 3D models & draft exports ---
-libs/marine_iso.3dshapes/
+libs/marine_iso.3dshapes/*
+!libs/marine_iso.3dshapes/WAGO_*.step
 iso1042_can.kicad_sch
 sbt_throttle_can_board.pdf
 sbt_throttle_can_board.csv
