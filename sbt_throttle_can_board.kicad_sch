@@ -5,9 +5,9 @@
 	(uuid "4414dc19-3c27-4cb6-85a1-36e7ddb7637a")
 	(paper "A4")
 	(title_block
-		(title "Thottle CAN board")
+		(title "Throttle CAN board")
 		(date "2026-11-03")
-		(rev "1.3")
+		(rev "1.4")
 		(company "BME Solar Boat Team")
 		(comment 1 "Designed by: Gergely Kelecsényi")
 	)
@@ -347,129 +347,6 @@
 						)
 					)
 					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Connector:TestPoint"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0.762)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "TP"
-				(at 0 6.858 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "TestPoint"
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 5.08 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 5.08 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "test point"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "test point tp"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Pin* Test*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "TestPoint_0_1"
-				(circle
-					(center 0 3.302)
-					(radius 0.762)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "TestPoint_1_1"
-				(pin passive line
-					(at 0 0 90)
-					(length 2.54)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -8943,8 +8820,20 @@
 		(uuid "3ff700a2-9ea4-4d03-8ff6-6b6e3a27befe")
 	)
 	(no_connect
+		(at 87.63 54.61)
+		(uuid "4dd75d5f-748e-4d05-a7d2-fde8c0755015")
+	)
+	(no_connect
 		(at 52.07 110.49)
 		(uuid "519cc647-39cc-489d-a796-ddb7f333090d")
+	)
+	(no_connect
+		(at 87.63 64.77)
+		(uuid "6328d994-f892-43ee-84bb-994f9c82fa54")
+	)
+	(no_connect
+		(at 87.63 59.69)
+		(uuid "918d69bb-9818-435e-8dab-2611591a6610")
 	)
 	(no_connect
 		(at 87.63 67.31)
@@ -8953,6 +8842,10 @@
 	(no_connect
 		(at 52.07 62.23)
 		(uuid "a883a59a-eb52-4efc-a640-f4f0675e2a79")
+	)
+	(no_connect
+		(at 87.63 57.15)
+		(uuid "ab126b69-cb7e-475f-b6f3-4aaa92347b5a")
 	)
 	(no_connect
 		(at 87.63 82.55)
@@ -9620,16 +9513,6 @@
 	)
 	(wire
 		(pts
-			(xy 87.63 57.15) (xy 93.98 57.15)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "37413673-6fe4-4037-b4d6-89aead21b330")
-	)
-	(wire
-		(pts
 			(xy 19.05 142.24) (xy 26.67 142.24)
 		)
 		(stroke
@@ -10017,16 +9900,6 @@
 			(type default)
 		)
 		(uuid "51bca7e0-fab1-415a-a8b7-7feae06109fc")
-	)
-	(wire
-		(pts
-			(xy 87.63 64.77) (xy 93.98 64.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "52050236-86a9-4f52-adf5-6699359e1186")
 	)
 	(wire
 		(pts
@@ -11400,16 +11273,6 @@
 	)
 	(wire
 		(pts
-			(xy 87.63 59.69) (xy 93.98 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c5d206be-594c-483a-9cfb-c58ada855099")
-	)
-	(wire
-		(pts
 			(xy 44.45 57.15) (xy 52.07 57.15)
 		)
 		(stroke
@@ -11810,16 +11673,6 @@
 	)
 	(wire
 		(pts
-			(xy 87.63 54.61) (xy 93.98 54.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "df398b32-0bd6-4276-a2d5-c7b314ad8991")
-	)
-	(wire
-		(pts
 			(xy 17.78 177.8) (xy 20.32 177.8)
 		)
 		(stroke
@@ -12209,16 +12062,6 @@
 		)
 		(uuid "05f2a97a-5cc8-43d2-9650-2236feac7e82")
 	)
-	(label "DAC1"
-		(at 87.63 54.61 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "073ac9d8-1f43-4080-9b39-f499abc7fcf7")
-	)
 	(label "ADC_5V"
 		(at 87.63 44.45 0)
 		(effects
@@ -12429,16 +12272,6 @@
 		)
 		(uuid "5b7ad3b1-8cfd-4d22-9b4f-a21a46e392b4")
 	)
-	(label "OPAMP"
-		(at 87.63 59.69 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5c3bab22-9fe0-48b8-b209-6675972cbc0b")
-	)
 	(label "ADC_T1"
 		(at 87.63 46.99 0)
 		(effects
@@ -12458,16 +12291,6 @@
 			(justify left bottom)
 		)
 		(uuid "63eae1a3-6a70-4059-b912-7c5de39c0ca8")
-	)
-	(label "DAC2"
-		(at 87.63 57.15 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6814ca1c-9e41-4661-abae-0d78abd283dd")
 	)
 	(label "OSC_OUT"
 		(at 44.45 57.15 0)
@@ -14575,85 +14398,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 93.98 57.15 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "29fa0c91-8b3e-46dd-b895-918f034bce61")
-		(property "Reference" "TP2"
-			(at 98.552 57.15 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 99.06 58.4199 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 93.98 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 93.98 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 93.98 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a1854f99-4a29-4e68-9102-ceeadf36a7da")
-		)
-		(instances
-			(project "sbt_throttle_can_board"
-				(path "/4414dc19-3c27-4cb6-85a1-36e7ddb7637a"
-					(reference "TP2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND1")
 		(at 91.44 138.43 270)
 		(unit 1)
@@ -15515,85 +15259,6 @@
 			(project "sbt_throttle_can_board"
 				(path "/4414dc19-3c27-4cb6-85a1-36e7ddb7637a"
 					(reference "D2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 93.98 59.69 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3e3b0b55-7789-44f3-8d8e-14c3da62edd7")
-		(property "Reference" "TP3"
-			(at 98.552 59.69 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 99.06 60.9599 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 93.98 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 93.98 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 93.98 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f6e032a8-bce5-4ab8-ad05-1bfb81c077f8")
-		)
-		(instances
-			(project "sbt_throttle_can_board"
-				(path "/4414dc19-3c27-4cb6-85a1-36e7ddb7637a"
-					(reference "TP3")
 					(unit 1)
 				)
 			)
@@ -17529,85 +17194,6 @@
 			(project "sbt_throttle_can_board"
 				(path "/4414dc19-3c27-4cb6-85a1-36e7ddb7637a"
 					(reference "U5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 93.98 64.77 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "698029f3-50ce-4a52-87c6-eb3a667d5806")
-		(property "Reference" "TP4"
-			(at 98.552 64.77 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 99.06 66.0399 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 93.98 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 93.98 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 93.98 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1253e375-697b-4d18-96d6-a7d494fa222a")
-		)
-		(instances
-			(project "sbt_throttle_can_board"
-				(path "/4414dc19-3c27-4cb6-85a1-36e7ddb7637a"
-					(reference "TP4")
 					(unit 1)
 				)
 			)
@@ -22625,85 +22211,6 @@
 			(project "sbt_throttle_can_board"
 				(path "/4414dc19-3c27-4cb6-85a1-36e7ddb7637a"
 					(reference "U1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 93.98 54.61 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "cf6f2d38-48d1-41e2-8160-361a074c44ef")
-		(property "Reference" "TP1"
-			(at 98.552 54.61 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 99.06 55.8799 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 93.98 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 93.98 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 93.98 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e2e1c5ff-dbc4-45f2-add8-78fdf10fab06")
-		)
-		(instances
-			(project "sbt_throttle_can_board"
-				(path "/4414dc19-3c27-4cb6-85a1-36e7ddb7637a"
-					(reference "TP1")
 					(unit 1)
 				)
 			)

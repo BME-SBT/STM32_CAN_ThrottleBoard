@@ -29,3 +29,7 @@
 (rule "Isolation Barrier 6mm"
     (constraint clearance (min 6.0mm))
     (condition "A.NetClass == 'ISO_SIDE' && B.NetClass != 'ISO_SIDE'"))
+
+(rule "Allow GCT USB4105 Internal NPTH Clearance"
+    (constraint hole_clearance (min 0.18mm))
+    (condition "A.memberOfFootprint('J1') && B.memberOfFootprint('J1')"))
