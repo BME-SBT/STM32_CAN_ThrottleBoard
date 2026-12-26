@@ -1,0 +1,135 @@
+(footprint "Logo_SBT_Boat_9mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "BME Solar Boat Team solid-faceted 3D origami boat silkscreen logo, 9.0 mm wide, AISLER DFM >=0.25 mm creases")
+	(tags "logo silkscreen BME SBT origami boat")
+	(property "Reference" "G***"
+		(at 0 -4.3 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2134587a-e63b-4535-8515-8de8b94cc675")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Logo_SBT_Boat_9mm"
+		(at 0 4.3 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "acffae33-cbf7-4215-9313-cf92377d66d5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ae7f8702-a4d3-4aed-a973-f8ed173b8741")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "BME SBT 9mm solid-faceted origami boat silkscreen logo (AISLER DFM)"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2c44ac8c-fcb4-421b-b353-f1975df5f382")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr board_only exclude_from_pos_files exclude_from_bom)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_poly
+		(pts
+			(xy -3.522715 -1.735367) (xy -2.783963 1.430534) (xy -1.350374 1.023858)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "032d6508-a54c-4f54-8c3d-2681ecb4c2ee")
+	)
+	(fp_poly
+		(pts
+			(xy -3.291154 -1.757678) (xy -2.226979 -0.40605) (xy -1.97045 -0.815784)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "9ac7c30f-ffef-40fb-9450-cac090750211")
+	)
+	(fp_poly
+		(pts
+			(xy -2.579411 1.575905) (xy 1.937099 2.814101) (xy -1.193808 1.18293)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "29af22dc-985f-4bcf-a683-9659f2c57de1")
+	)
+	(fp_poly
+		(pts
+			(xy -2.098444 -0.242677) (xy -1.288139 0.786585) (xy -0.788304 -2.336106)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "b4693ec6-77b4-4eb3-98f3-e20691dcc5ec")
+	)
+	(fp_poly
+		(pts
+			(xy -1.009688 1.058144) (xy 2.403822 2.836566) (xy 3.522715 -2.836566)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "61795797-8a1b-44dc-8745-630700653a13")
+	)
+	(fp_poly
+		(pts
+			(xy -0.609352 -2.140402) (xy -1.026205 0.814296) (xy 0.413488 -0.422804)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "9f6f0429-09d4-4565-b4a2-3c224714bbb5")
+	)
+	(embedded_fonts no)
+)
