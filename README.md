@@ -2,6 +2,10 @@
 
 > Galvanically isolated STM32G441-based CAN / CAN-FD throttle interface board for the BME Solar Boat Team (KiCad 10, PCB Rev 1.0 / Schematic Rev 1.6).
 
+<p align="center">
+  <img src="content/board_top.png" alt="STM32 CAN Throttle Board — Top View" width="680">
+</p>
+
 ## About the project
 
 This board sits at the helm/cockpit of the BME Solar Boat, reads the dual-channel analog Hall-effect throttle sensor (along with two auxiliary inputs and the protected `+5VP` sensor supply rail for diagnostics), and transmits throttle commands over a galvanically isolated CAN / CAN-FD bus to the powertrain network.
@@ -51,11 +55,13 @@ STM32_CAN_ThrottleBoard/
 │   ├── tme_quick_order_1brd.csv       # TME Quick Buy CSV (1-board delta order)
 │   └── tme_quick_order_5brd.csv       # TME Quick Buy CSV (5-board delta order)
 ├── content/
+│   ├── board_top.png                  # 3D rendered top view of the assembled PCB
 │   └── bme-sbt-logo.svg               # Team logo artwork
-└── libs/
-    ├── marine_iso.kicad_sym           # Custom symbols (ISO1042DWVR, R05CTE05S-R, PESD2CANFD60LT-Q, WAGO)
-    ├── marine_iso.pretty/             # Project footprints (WAGO 2601/2604, AISLER-safe USB4105, logos)
-    └── marine_iso.3dshapes/           # WAGO 2601/2604 STEP 3D models
+├── libs/
+│   ├── marine_iso.kicad_sym           # Custom symbols (ISO1042DWVR, R05CTE05S-R, PESD2CANFD60LT-Q, WAGO)
+│   ├── marine_iso.pretty/             # Project footprints (WAGO 2601/2604, AISLER-safe USB4105, logos)
+│   └── marine_iso.3dshapes/           # WAGO 2601/2604 STEP 3D models
+└── sim/                               # Ngspice & LTspice analog/power verification testbenches
 ```
 
 ## Usage
