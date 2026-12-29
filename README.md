@@ -97,6 +97,8 @@ STM32_CAN_ThrottleBoard/
 │   └── tme_quick_order_5brd.csv       # TME Quick Buy CSV (5-board non-stock delta order)
 ├── content/
 │   ├── board_top.png                  # 3D rendered top view of the assembled PCB
+│   ├── board_bottom.png               # 3D rendered bottom view (pinouts & ratings silkscreen)
+│   ├── board_iso.png                  # 3D rendered isometric view of the assembled PCB
 │   └── bme-sbt-logo.svg               # Team logo artwork
 ├── libs/
 │   ├── marine_iso.kicad_sym           # Custom symbols (ISO1042DWVR, R05CTE05S-R, PESD2CANFD60LT-Q, WAGO)
