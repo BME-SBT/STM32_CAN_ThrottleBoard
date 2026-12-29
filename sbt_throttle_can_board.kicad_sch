@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "Throttle CAN board")
-		(date "2026-11-03")
+		(date "2026-12-29")
 		(rev "1.6")
 		(company "BME Solar Boat Team")
 		(comment 1 "Designed by: Gergely Kelecsényi")
@@ -8649,16 +8649,6 @@
 		)
 		(uuid "d086b6c2-be11-476c-8557-e8c726ba24e2")
 	)
-	(text "TVS diode is optional (DNP)"
-		(exclude_from_sim no)
-		(at 231.902 75.184 0)
-		(effects
-			(font
-				(size 0.762 0.762)
-			)
-		)
-		(uuid "db7a61dd-d0cf-4861-8151-97e5e971d2c6")
-	)
 	(text "Galvanic Isolation Barrier"
 		(exclude_from_sim no)
 		(at 200.406 77.216 0)
@@ -13252,7 +13242,7 @@
 				)
 			)
 		)
-		(property "Value" "120"
+		(property "Value" "115"
 			(at 247.65 63.5 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13306,7 +13296,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJP06F1200V"
+		(property "MPN" "ERJ-6ENF1150V"
 			(at 247.65 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -13317,7 +13307,7 @@
 				)
 			)
 		)
-		(property "Alt_MPN" "CRCW0805115RFKEAHP"
+		(property "Alt_MPN" "ERJP06F1200V"
 			(at 247.65 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -13328,7 +13318,7 @@
 				)
 			)
 		)
-		(property "Spec" "120R 1% 0.5W Anti-Surge 0805 (CAN Term)"
+		(property "Spec" "115R 1% 0.125W 0805 (CAN Term + F2 ~4R; alt ERJP06F1200V 120R 0.5W anti-surge)"
 			(at 247.65 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -13397,7 +13387,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds11005.pdf"
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAS40-04.pdf"
 			(at 98.552 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -15504,7 +15494,7 @@
 				)
 			)
 		)
-		(property "Alt_MPN" "GRM1885C1H222JA01D"
+		(property "Alt_MPN" "CC0603JRNPO9BN103"
 			(at 267.97 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -16105,7 +16095,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds11005.pdf"
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAS40-04.pdf"
 			(at 262.128 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -16680,7 +16670,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds11005.pdf"
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAS40-04.pdf"
 			(at 262.128 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -16852,7 +16842,7 @@
 				)
 			)
 		)
-		(property "Alt_MPN" "GRM1885C1H222JA01D"
+		(property "Alt_MPN" "CC0603JRNPO9BN103"
 			(at 267.97 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -17060,7 +17050,7 @@
 				(justify right)
 			)
 		)
-		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stm32g431cb.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stm32g441kb.pdf"
 			(at 69.85 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -17896,7 +17886,7 @@
 				)
 			)
 		)
-		(property "Alt_MPN" "GRM1885C1H222JA01D"
+		(property "Alt_MPN" "CC0603JRNPO9BN103"
 			(at 267.97 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -20384,7 +20374,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds11005.pdf"
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAS40-04.pdf"
 			(at 262.128 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -23865,7 +23855,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds11005.pdf"
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAS40-04.pdf"
 			(at 98.552 138.43 0)
 			(hide yes)
 			(show_name no)

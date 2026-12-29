@@ -20,10 +20,8 @@
 
 # ----------------------------------------------------------------------------
 # Galvanic Isolation Barrier (PRI_SIDE <-> ISO_SIDE)
-# Enforces >= 6.0 mm creepage/clearance across all 4 copper layers.
-# Note: If J_CAN_PWR1 remains a single 3.5 mm-pitch 6-pin connector, its
-# Pin 2 (GND1) <-> Pin 4 (CAN+) clearance (~5 mm) will trigger this rule as a
-# reminder to either split Power/CAN connectors or add a targeted exception.
+# Enforces >= 6.0 mm creepage/clearance across all 4 copper layers
+# (Power J2 and isolated CAN J3 are physically separated across the moat).
 # ----------------------------------------------------------------------------
 
 (rule "Isolation Barrier 6mm"

@@ -1,0 +1,38 @@
+* sbt_throttle_can_board — Testbench 2: VDDA Ferrite Bead Filter (FB1 + C11 + C12)
+* Exact board topology [schematic]: +3.3V -> FB1(120R @ 100MHz) -> +3.3VA
+*   C11(1uF) + C12(100nF) on +3.3VA -> GND; feeds U3.21 (STM32G441 VDDA)
+* Assumptions tagged: [datasheet-typical] 0603 120R@100MHz bead (Rdc=0.20, L=0.6uH, Rp=140, Cp=1.5pF)
+*   [assumed] MLCC ESR/ESL typical 0603 X7R (1uF: 15mOhm/0.6nH; 100nF: 30mOhm/0.5nH)
+
+.title VDDA Ferrite Bead Filter AC Transfer & Step Ringing (FB1 + C11 + C12)
+
+* --- +3.3V Supply with 100mVpp AC Noise Stimulus ---
+V_3v3 v3v3 0 DC 3.3 AC 1.0
+
+* --- FB1: 120R @ 100MHz 0603 Ferrite Bead Lumped Model [datasheet-typical] ---
+R_fb_dc v3v3   fb_mid 0.20
+L_fb    fb_mid v3v3a  0.6u
+R_fb_p  fb_mid v3v3a  140
+C_fb_p  fb_mid v3v3a  1.5p
+
+* --- C11 (1uF) & C12 (100nF) with Realistic 0603 Parasitics ---
+R_c11_esr v3v3a c11_1 0.015
+L_c11_esl c11_1 c11_2 0.6n
+C11       c11_2 0     1u
+
+R_c12_esr v3v3a c12_1 0.030
+L_c12_esl c12_1 c12_2 0.5n
+C12       c12_2 0     100n
+
+* --- STM32G441 VDDA DC Load (~3mA) [datasheet] ---
+R_vdda_load v3v3a 0 1.1k
+
+* --- AC Frequency Sweep (1 kHz to 100 MHz) ---
+.ac dec 100 1k 100meg
+.meas ac gain_10k_db   FIND vdb(v3v3a) AT=10k
+.meas ac peak_gain_db  MAX  vdb(v3v3a) FROM=1k TO=100meg
+.meas ac peak_freq_hz  MAX_AT vdb(v3v3a) FROM=1k TO=100meg
+.meas ac atten_10m_db  FIND vdb(v3v3a) AT=10meg
+.meas ac atten_100m_db FIND vdb(v3v3a) AT=100meg
+
+.end

@@ -1,0 +1,82 @@
+* sbt_throttle_can_board — Testbench 3: +12V Input Protection & USB MAX40200 Power OR-ing
+* Exact board topology [schematic]:
+*   +12V (J2.1) -> F1(350mA PPTC) -> D6(SS14) -> /12V_PROT (D5=SMAJ18A, C20=100nF, C21=10uF)
+*   U4(TSR 1-2450) /12V_PROT -> +5V, with reverse-bypass diode D9(SS14) (+5V -> /12V_PROT)
+*   /VBUS (J1, C27=1uF) -> U7(MAX40200AUK ideal diode) -> +5V
+*   +5V bulk caps: C1+C22+C23(30uF) + C24(1uF) + C28(100nF), load ~120mA (U2 + U5 + MCU)
+* Assumptions tagged: [datasheet] SS14 Vf~0.42V, SMAJ18A Vbr=20V/Vcl~29V, MAX40200 ~120mOhm/70nA rev
+
+.title Power Input Protection (+12V/SMAJ18A/SS14) & USB MAX40200 OR-ing
+
+* --- Models ---
+* SS14 1A 40V Schottky [datasheet-matched]
+.model D_SS14 D(IS=5e-6 N=1.15 RS=0.12 CJO=110p BV=40 IBV=0.5m)
+* SMAJ18A unidirectional TVS: Vrwm=18V, Vbr=20.0V, dynamic R~0.65 Ohm [datasheet-matched]
+.model D_SMAJ18A D(IS=1e-9 N=1.2 RS=0.65 BV=20.0 IBV=1m CJO=400p)
+* MAX40200AUK ideal diode forward conduction (~20mV @ 150mA, blocks reverse) [behavioral]
+.model D_IDEAL_USB D(IS=1e-11 N=0.04 RS=0.12)
+* TSR 1-2450 output stage blocking [behavioral]
+.model D_BUCK_OUT D(IS=1e-12 N=0.05 RS=0.08)
+
+* --- Power Sources ---
+* USB VBUS present throughout at worst-case 4.85V
+V_usb vbus 0 DC 4.85
+C27 vbus 0 1u IC=4.85
+
+* +12V Marine Battery Input (J2.1):
+* 0..4ms: OFF (USB-only bench debugging)
+* 4..9ms: 13.8V battery hot-plug
+* 9..13ms: 28V inductive load-dump surge
+* 13..18ms: Battery disconnects back to 0V (USB handoff)
+V_12v v12_in 0 PWL(
++ 0m     0
++ 3.9m   0
++ 4.1m   13.8
++ 8.9m   13.8
++ 9.1m   28.0
++ 12.9m  28.0
++ 13.1m  13.8
++ 14.9m  13.8
++ 15.1m  0
++ 18.0m  0
++ )
+
+* --- +12V Input Protection Stage [schematic] ---
+* F1: 350mA 30V 1206 PPTC (cold resistance ~1.0 Ohm) [datasheet-typical]
+R_F1 v12_in v12_fused 1.0
+* D6: SS14 reverse polarity diode
+D6 v12_fused v12_prot D_SS14
+* D5: SMAJ18A TVS (cathode on v12_prot, anode on GND)
+D5 0 v12_prot D_SMAJ18A
+* Input decoupling on /12V_PROT
+C20 v12_prot 0 100n
+R_c21 v12_prot c21_i 0.015
+C21 c21_i 0 10u
+
+* --- U4 (TSR 1-2450) Behavioral 5.0V Buck (90% eff) + D9 Reverse Bypass [schematic] ---
+* Outputs 5.0V smoothly when V(v12_prot) > 6.5V (datasheet min Vin = 6.5V)
+B_tsr tsr_int 0 V = 5.0 * (0.5 * (1 + tanh((V(v12_prot) - 6.5) / 0.3)))
+D_tsr_out tsr_int v5v D_BUCK_OUT
+* Realistic buck input current draw from /12V_PROT: I_in = P_out / (eta * V_in) + 2mA Iq
+B_tsr_in v12_prot 0 I = (0.5 * (1 + tanh((V(v12_prot) - 6.5) / 0.3))) * ((0.60 / (0.90 * max(V(v12_prot), 6.5))) + 0.002)
+* D9: SS14 reverse-bypass diode (anode=+5V, cathode=/12V_PROT)
+D9 v5v v12_prot D_SS14
+
+* --- U7 (MAX40200AUK) Ideal Diode from /VBUS -> +5V [schematic] ---
+D_u7 vbus v5v D_IDEAL_USB
+
+* --- +5V Bus Decoupling & ~120mA Board Load [schematic + assumed] ---
+R_c5v v5v c5v_i 0.01
+C_5v_tot c5v_i 0 31.1u IC=4.80
+R_load_5v v5v 0 41.7
+
+* --- Simulation & Measurements ---
+.tran 10u 18m UIC
+.meas tran v5v_usb_only    AVG  V(v5v)      FROM=1.0m  TO=3.5m
+.meas tran v12prot_usb     AVG  V(v12_prot) FROM=1.0m  TO=3.5m
+.meas tran v5v_12v_nom     AVG  V(v5v)      FROM=5.0m  TO=8.5m
+.meas tran i_usb_during12v AVG  I(V_usb)    FROM=5.0m  TO=8.5m
+.meas tran v12prot_surge   MAX  V(v12_prot) FROM=9.0m  TO=13.0m
+.meas tran v5v_min_handoff MIN  V(v5v)      FROM=14.5m TO=17.5m
+
+.end

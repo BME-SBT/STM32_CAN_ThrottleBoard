@@ -1,0 +1,58 @@
+* sbt_throttle_can_board — Testbench 1: Throttle ADC Front-End & Fault Clamp
+* Exact board topology [schematic]: J4.2(/T1_IN) -> R3(10k) -> /T1_DIV -> R4(10k)->GND
+*   /T1_DIV -> R5(1k) -> /ADC_T1 (U3.PA1, STM32G441 TT_a pin, abs-max 4.0 V)
+*   C15(10nF C0G) on /ADC_T1 -> GND; D2(BAS40-04) dual series Schottky on /ADC_T1 -> +3.3V / GND
+* Assumptions tagged: [schematic] exact refs/values, [datasheet] BAS40 Vf~0.38V@1mA, [assumed] 20mA MCU rail load
+
+.title Throttle ADC Front-End & 12V/24V/-12V Fault Clamp (T1_IN -> PA1)
+
+* --- Models ---
+* BAS40-04 high-barrier low-leakage Schottky [datasheet-matched: Vf=0.38V@1mA, 0.55V@10mA, Ir~20nA@25C]
+.model D_BAS40 D(IS=2e-8 N=1.08 RS=12 CJO=5p VJ=0.6 M=0.33 BV=40 IBV=10u)
+* Idealized AP2112K-3.3 non-sinking LDO output diode [assumed]
+.model D_LDO D(IS=1e-12 N=0.05 RS=0.08)
+
+* --- +3.3V Non-Sinking Rail (AP2112K-3.3 + ~20mA MCU quiescent load) ---
+V_ldo_src v3v3_int 0 DC 3.30
+D_ldo_out v3v3_int v3v3 D_LDO
+C_3v3_bulk v3v3 0 11.5u IC=3.30
+R_mcu_load v3v3 0 165
+
+* --- Input Stimulus on J4.2 (/T1_IN) ---
+* 0..2ms: normal Hall throttle 0.5V -> 4.5V ramp
+* 2..4ms: +12V battery short fault
+* 4..6ms: +24V overvoltage / bus short fault
+* 6..8ms: -12V reverse-polarity short fault
+V_t1_in t1_in 0 PWL(
++ 0m     0.5
++ 1.8m   4.5
++ 2.0m   4.5
++ 2.05m  12.0
++ 3.95m  12.0
++ 4.05m  24.0
++ 5.95m  24.0
++ 6.05m  -12.0
++ 7.95m  -12.0
++ 8.0m   0.5
++ )
+
+* --- Exact Throttle Divider, RC Filter & BAS40-04 Clamp [schematic] ---
+R3 t1_in  t1_div 10k
+R4 t1_div 0      10k
+R5 t1_div adc_t1 1k
+C15 adc_t1 0     10n
+
+* D2 (BAS40-04): Pin 3 (COM) = adc_t1, Pin 2 (K) = +3.3V, Pin 1 (A) = GND
+D2_hi adc_t1 v3v3 D_BAS40
+D2_lo 0      adc_t1 D_BAS40
+
+* --- Simulation & Measurements ---
+.tran 5u 8m UIC
+.meas tran v_adc_norm_4v5   FIND V(adc_t1) AT=1.95m
+.meas tran v_adc_fault_12v  MAX  V(adc_t1) FROM=2.1m TO=3.9m
+.meas tran v_adc_fault_24v  MAX  V(adc_t1) FROM=4.1m TO=5.9m
+.meas tran v_adc_fault_neg  MIN  V(adc_t1) FROM=6.1m TO=7.9m
+.meas tran v_3v3_peak       MAX  V(v3v3)   FROM=0m   TO=8.0m
+.meas tran i_r3_fault_24v   MAX  I(V_t1_in) FROM=4.1m TO=5.9m
+
+.end
