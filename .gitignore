@@ -5,12 +5,14 @@
 # --- KiCad 10 local history ---
 .history/
 
-# --- Local unused 3D models & draft exports ---
+# --- Local unused 3D models ---
 libs/marine_iso.3dshapes/*
 !libs/marine_iso.3dshapes/WAGO_*.step
-iso1042_can.kicad_sch
-sbt_throttle_can_board.pdf
-sbt_throttle_can_board.csv
+
+# --- Local archive, backups, and ERP exports ---
+archive/
+_restore_backup_*/
+InvenTree_*.csv
 
 # --- Backups and temporary files ---
 *.bak
@@ -62,6 +64,12 @@ gerber/
 gerbers/
 production/
 fab/
+export/
+
+# --- Simulation generated outputs (keep .cir / .asc sources) ---
+sim/**/*.raw
+sim/**/*.db
+sim/**/*.log
 
 # --- DRC / ERC reports ---
 *.rpt

@@ -710,9 +710,9 @@
     "last_paths": {
       "idf": "",
       "netlist": "",
-      "plot": "",
+      "plot": "export/",
       "specctra_dsn": "",
-      "step": "",
+      "step": "export/",
       "vrml": ""
     },
     "page_layout_descr_file": ""
@@ -723,7 +723,7 @@
       "method": 0,
       "sort_order": 0
     },
-    "bom_export_filename": "${PROJECTNAME}.csv",
+    "bom_export_filename": "bom/${PROJECTNAME}.csv",
     "bom_fmt_presets": [],
     "bom_fmt_settings": {
       "field_delimiter": ",",
@@ -1085,7 +1085,7 @@
       "workbook_filename": ""
     },
     "page_layout_descr_file": "",
-    "plot_directory": "",
+    "plot_directory": "export/",
     "reuse_designators": true,
     "subpart_first_id": 65,
     "subpart_id_separator": 0,
